@@ -725,3 +725,67 @@ $('copyBtn').addEventListener('click',function(){
   var score=state.symp.filter(function(v){return v!=null}).length===5?strainScore()+' / 15':'not checked';
   var vband=state.vision==null?'not checked':VISION_LINES[state.vision].band;
   var txt='MY EYES TODAY — EyeKit\n'+
+
+    '20-20-20 breaks today: '+breaksToday()+' \u00B7 Streak: '+streak()+' day'+(streak()===1?'':'s')+'\n'+
+    'Strain score: '+score+'\n'+
+    'Near-vision read: '+vband+'\n'+
+    'Today\u2019s eye care: '+done+' of 8 done \u00B7 Screen setup: '+sdone+' of 6 checks passed\n'+
+    'Remember: every 20 minutes, look 20 feet away for 20 seconds.';
+  function doneFn(){toast('Eye-care summary copied.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(doneFn,function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');doneFn()}catch(e){toast('Copy did not work — select the text manually.')}document.body.removeChild(ta)}
+});
+$('sampleBtn').addEventListener('click',function(){
+  var before=state.diary.length;
+  state.diary=state.diary.filter(function(r){return !r.sample});
+  store();renderDiary();
+  toast(before-state.diary.length?'Sample diary days removed.':'No sample entries left to remove.');
+});
+$('eraseBtn').addEventListener('click',function(){
+  if(!window.confirm('Erase everything in EyeKit — breaks, diary, checks and all? This cannot be undone.'))return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  stopInterval();
+  state=freshState();renderAll();store();
+  toast('Everything erased. Fresh start.');
+});
+
+/* ============ intro ============ */
+var intro=$('intro'),introDone=false;
+function hideIntro(){if(introDone)return;introDone=true;intro.classList.add('hide');state.seenIntro=true;store();setTimeout(function(){intro.style.display='none'},700)}
+function runIntro(){
+  var quick=state.seenIntro;
+  var dur=quick?1000:4000,t0=Date.now();
+  function step(){
+    var p=Math.min(1,(Date.now()-t0)/dur);
+    $('introBar').style.width=(p*100)+'%';
+    if(p<1&&!introDone)raf(step);else hideIntro();
+  }
+  raf(step);
+  intro.addEventListener('click',hideIntro);
+  $('introSkip').addEventListener('click',function(e){e.stopPropagation();hideIntro()});
+  intro.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hideIntro()}});
+  setTimeout(hideIntro,dur+800);
+}
+
+/* ============ coach ============ */
+var COACH=[
+  {k:'Step 1 of 3',t:'Start the timer. That is the whole app.',b:'Twenty minutes of work, then twenty seconds looking far away. Press Start and the ring counts down — the break is the part that helps.'},
+  {k:'Step 2 of 3',t:'Check how your eyes feel.',b:'Five symptoms, four levels each. The score tells you in plain words whether today is fine, tired, or strained — and it saves to your diary.'},
+  {k:'Step 3 of 3',t:'Tick off today, fix your desk.',b:'Eight small habits and six setup checks. Distance, brightness and text size are free — and they make every hour easier on your eyes.'}
+];
+var coachStep=0;
+function showCoach(i){
+  coachStep=i;
+  var c=COACH[i];
+  $('coachKicker').textContent=c.k;
+  $('coachTitle').textContent=c.t;
+  $('coachBody').textContent=c.b;
+  $('coachNext').textContent=i===COACH.length-1?'Done':'Next';
+  var dots=document.querySelectorAll('#coach .steps i');
+  dots.forEach(function(d,j){d.classList.toggle('on',j<=i)});
+  $('coach').classList.add('show');
+}
+$('coachBtn').addEventListener('click',function(){showCoach(0)});
+$('coachSkip').addEventListener('click',function(){$('coach').classList.remove('show');state.seenCoach=true;store()});
+$('coachNext').addEventListener('click',function(){
