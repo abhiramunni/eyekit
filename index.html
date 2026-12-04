@@ -515,3 +515,79 @@ function renderTimer(){
   $('timerArc').style.strokeDashoffset=String(CIRC*(1-t.remaining/total));
   $('timerArc').style.stroke=t.phase==='break'?'#c05b2e':'#b4762a';
   $('timerStart').textContent=t.running?(t.phase==='break'?'On break\u2026':'Pause'):((t.phase==='focus'&&t.remaining<FOCUS)||t.phase==='break'?'Resume':'Start 20 minutes');
+
+  $('timerSub').textContent=t.phase==='break'?'Look far away — out a window, down the corridor. Blink slowly. Twenty seconds, then back to work.':(t.running?'Working. The ring counts down — when it ends, look far away for 20 seconds.':'Work for 20 minutes. When the ring ends, look at something about 6 metres away for 20 seconds. That is the whole trick.');
+  $('statBreaks').textContent=breaksToday();
+  $('statStreak').textContent=streak();
+  $('metaBreaks').textContent=breaksToday()+(breaksToday()===1?' break today':' breaks today');
+  $('metaStreak').textContent=streak()+(streak()===1?'-day streak':'-day streak');
+}
+function tick(){
+  var t=state.timer;
+  if(!t.running)return;
+  if(t.remaining>0)t.remaining--;
+  if(t.remaining===0){
+    if(t.phase==='focus'){
+      t.phase='break';t.remaining=BREAK;
+      toast('Twenty minutes done — look far away for 20 seconds.');
+    }else{
+      t.phase='focus';t.remaining=FOCUS;t.running=false;
+      var k=todayKey();
+      if(!state.days[k])state.days[k]={breaks:0};
+      state.days[k].breaks++;
+      if(!state.today[0])state.today[0]=true;
+      store();renderToday();
+      toast('Break done — that is one 20-20-20 cycle. Back to work.');
+      stopInterval();
+    }
+  }
+  renderTimer();
+}
+function startInterval(){if(!interval)interval=setInterval(tick,1000)}
+function stopInterval(){if(interval){clearInterval(interval);interval=null}}
+$('timerStart').addEventListener('click',function(){
+  var t=state.timer;
+  if(t.phase==='idle'){t.phase='focus';t.remaining=FOCUS}
+  if(t.running){t.running=false;stopInterval()}
+  else{t.running=true;startInterval()}
+  store();renderTimer();
+});
+$('timerReset').addEventListener('click',function(){
+  state.timer={phase:'idle',remaining:FOCUS,running:false};
+  stopInterval();store();renderTimer();
+});
+
+/* ============ symptom check ============ */
+function strainScore(){return state.symp.reduce(function(a,v){return a+(v==null?0:v)},0)}
+function renderSymp(){
+  var html='';
+  SYMPTOMS.forEach(function(s,i){
+    html+='<div class="symp-row"><b>'+esc(s.n)+'</b><p class="helper" style="margin-bottom:8px">'+esc(s.d)+'</p><div class="seg" role="group" aria-label="'+esc(s.n)+'">';
+    LEVELS.forEach(function(l,v){
+      html+='<button type="button" data-symp="'+i+'" data-val="'+v+'" class="'+(state.symp[i]===v?'on':'')+'" aria-pressed="'+(state.symp[i]===v)+'">'+l+'</button>';
+    });
+    html+='</div></div>';
+  });
+  $('sympCard').innerHTML=html;
+  renderVerdict();
+}
+function renderVerdict(){
+  var answered=state.symp.filter(function(v){return v!=null}).length;
+  var score=strainScore();
+  $('strainScore').textContent=answered===0?'– / 15':score+' / 15';
+  $('strainBar').style.width=(score/15*100)+'%';
+  $('saveStrain').disabled=answered<5;
+  if(answered<5){
+    $('strainBand').textContent=answered===0?'Answer the five questions':answered+' of 5 answered';
+    $('strainAdvice').textContent='Tap an answer for each symptom — None, Mild, Moderate or Strong — and the score works itself out.';
+    $('statStrain').textContent='not checked yet';
+    return;
+  }
+  var b=BANDS.filter(function(x){return score<=x.max})[0];
+  $('strainBand').textContent=b.band;
+  $('strainAdvice').textContent=b.advice;
+  $('statStrain').textContent=score+' / 15 — '+b.band.toLowerCase();
+}
+$('sympCard').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-symp]'):null;
+  if(!b)return;
