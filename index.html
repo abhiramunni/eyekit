@@ -175,3 +175,57 @@ section{padding:44px 0 8px}
 .guide p{color:var(--ink2);font-size:.92rem}
 .guide .k{width:40px;height:40px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--bronze-d)}
 /* ---------- footer ---------- */
+
+footer.site{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px}
+.foot-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.fine{color:var(--muted);font-size:.84rem;max-width:720px}
+/* ---------- coach / toast ---------- */
+#coach{position:fixed;inset:0;z-index:150;background:rgba(26,15,5,.55);display:none;align-items:flex-end;justify-content:center;padding:20px}
+#coach.show{display:flex}
+#coach .sheet{background:var(--card);border-radius:20px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#coach h3{font-size:1.35rem;margin-bottom:8px}
+#coach p{color:var(--ink2);font-size:.95rem}
+#coach .steps{display:flex;gap:6px;margin:16px 0}
+#coach .steps i{flex:1;height:5px;border-radius:99px;background:var(--line)}
+#coach .steps i.on{background:var(--bronze)}
+#coach .row{display:flex;gap:10px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#f7ead2;padding:12px 20px;border-radius:99px;font-weight:600;font-size:.92rem;z-index:180;opacity:0;transition:all .35s ease;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <svg class="logo" viewBox="0 0 120 76" fill="none" aria-hidden="true">
+    <path d="M6 38C20 14 38 6 60 6s40 8 54 32c-14 24-32 32-54 32S20 62 6 38Z" stroke="#e8c98f" stroke-width="4" fill="none"/>
+    <circle cx="60" cy="38" r="16" fill="#d9a441"/>
+    <circle cx="60" cy="38" r="7" fill="#3a2410"/>
+  </svg>
+  <h1><span>E</span><span>y</span><span>e</span><span>K</span><span>i</span><span>t</span></h1>
+  <p class="tag">Your eyes work all day. Give them twenty seconds.</p>
+  <div class="bar"><i id="introBar"></i></div>
+  <button class="skip" id="introSkip" type="button">Tap to skip</button>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="36" height="24" viewBox="0 0 120 76" fill="none" aria-hidden="true"><path d="M6 38C20 14 38 6 60 6s40 8 54 32c-14 24-32 32-54 32S20 62 6 38Z" stroke="#b4762a" stroke-width="6" fill="none"/><circle cx="60" cy="38" r="15" fill="#b4762a"/><circle cx="60" cy="38" r="6" fill="#faf3e7"/></svg>
+      <span><b>Eye<i>Kit</i></b><small>Screen-tired eyes, sorted</small></span>
+    </a>
+    <nav class="main" aria-label="Sections">
+      <a href="#timer">20-20-20 timer</a><a href="#check">Strain check</a><a href="#vision">Vision check</a><a href="#today">Today</a><a href="#setup">Screen setup</a><a href="#care">Care</a><a href="#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="ph"><img src="eyekit-hero.webp" alt="A young man resting his eyes at a sunlit desk, laptop closed, glasses beside him" onerror="this.style.display='none'"></div>
+    <div class="shade"></div>
+    <div class="copy"><div class="wrap">
+      <p class="eyebrow" style="color:#ffd98a">For everyone who stares at a screen all day</p>
+      <h1>Your eyes work all day.<br>Give them twenty seconds.</h1>
+      <p class="sub">A 20-20-20 break timer, a two-minute strain check, a quick vision self-check and a daily eye-care list — everything screen-tired eyes need, in one place, on your device.</p>
+      <div class="stats">
