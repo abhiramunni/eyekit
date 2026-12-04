@@ -663,3 +663,65 @@ function renderDiary(){
   days.forEach(function(dy){
     var rec=state.diary.filter(function(r){return r.date===dy.key})[0];
     var h=rec?Math.max(6,Math.round(rec.score/15*100)):0;
+
+    html+='<div class="diary-day"><b>'+(rec?rec.score:'–')+'</b><div class="col'+(rec?'':' none')+'" style="height:'+h+'px"></div><span>'+dy.label+'</span></div>';
+  });
+  $('diaryStrip').innerHTML=html;
+  var mine=state.diary.filter(function(r){return !r.sample});
+  var samples=state.diary.filter(function(r){return r.sample}).length;
+  $('diaryNote').textContent=mine.length?('You have logged '+mine.length+' real day'+(mine.length>1?'s':'')+' so far.'+(samples?' '+samples+' sample day'+(samples>1?'s':'')+' still in the strip — clear them below.':'')):'No real days logged yet — the two bars in the strip are samples. Log today\u2019s score to start your own record.';
+}
+$('diaryLog').addEventListener('click',function(){
+  if(state.symp.filter(function(v){return v!=null}).length<5){toast('Answer all five strain questions first — then log the score.');var el=$('check');if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:'smooth'})}catch(e){}}return}
+  $('saveStrain').click();
+});
+$('diaryClear').addEventListener('click',function(){
+  var before=state.diary.length;
+  state.diary=state.diary.filter(function(r){return !r.sample});
+  store();renderDiary();
+  toast(before-state.diary.length?'Sample days cleared.':'No sample days left to clear.');
+});
+
+/* ============ setup ============ */
+function renderSetup(){
+  var html='';
+  SETUP_ITEMS.forEach(function(it,i){
+    html+='<li data-setup="'+i+'" class="'+(state.setup[i]?'done':'')+'"><input type="checkbox" '+(state.setup[i]?'checked':'')+' aria-label="'+esc(it.t)+'">'+esc(it.t)+'<small>'+esc(it.s)+'</small></span></li>';
+  });
+  $('setupList').innerHTML=html;
+  var done=state.setup.filter(Boolean).length;
+  $('setupScore').textContent=done+' of 6 checks passed.';
+  $('setupMsg').textContent=done===0?'Start with distance — an arm\u2019s length, about 50\u201370 cm.':(done===6?'Setup sorted. Your screen is no longer working against you.':(done>=4?'Nearly there — the last couple are usually brightness and text size.':'Good start — distance and height are the two that matter most.'));
+}
+$('setupList').addEventListener('click',function(e){
+  var li=e.target.closest?e.target.closest('[data-setup]'):null;
+  if(!li)return;
+  var i=+li.getAttribute('data-setup');
+  if(e.target.tagName!=='INPUT'){var cb=li.querySelector('input');cb.checked=!cb.checked}
+  state.setup[i]=li.querySelector('input').checked;
+  store();renderSetup();
+});
+
+/* ============ care + guides ============ */
+function renderCare(){
+  var html='';
+  CARE.forEach(function(c){
+    html+='<article class="card care-card'+(c.flag?' flag':'')+'"><span class="k">'+ICONS[c.k]+'</span><h3>'+esc(c.t)+'</h3><ul>'+c.items.map(function(it){return '<li>'+esc(it)+'</li>'}).join('')+'</ul></article>';
+  });
+  $('careGrid').innerHTML=html;
+}
+function renderGuides(){
+  var html='';
+  GUIDES.forEach(function(g){
+    html+='<article class="card guide"><span class="k">'+ICONS[g.k]+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.d)+'</p></article>';
+  });
+  $('guidesGrid').innerHTML=html;
+}
+
+/* ============ footer actions ============ */
+$('copyBtn').addEventListener('click',function(){
+  var done=state.today.filter(Boolean).length;
+  var sdone=state.setup.filter(Boolean).length;
+  var score=state.symp.filter(function(v){return v!=null}).length===5?strainScore()+' / 15':'not checked';
+  var vband=state.vision==null?'not checked':VISION_LINES[state.vision].band;
+  var txt='MY EYES TODAY — EyeKit\n'+
