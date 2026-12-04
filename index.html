@@ -789,3 +789,21 @@ function showCoach(i){
 $('coachBtn').addEventListener('click',function(){showCoach(0)});
 $('coachSkip').addEventListener('click',function(){$('coach').classList.remove('show');state.seenCoach=true;store()});
 $('coachNext').addEventListener('click',function(){
+
+  if(coachStep<COACH.length-1)showCoach(coachStep+1);
+  else{$('coach').classList.remove('show');state.seenCoach=true;store()}
+});
+$('coach').addEventListener('click',function(e){if(e.target===$('coach')){$('coach').classList.remove('show');state.seenCoach=true;store()}});
+
+/* ============ init ============ */
+function renderAll(){
+  renderTimer();renderSymp();renderVision();renderToday();renderDiary();renderSetup();renderCare();renderGuides();
+}
+renderAll();
+runIntro();
+if(!state.seenCoach){setTimeout(function(){showCoach(0)},state.seenIntro?1500:5200)}
+window.__eyekit={tick:tick,state:function(){return state},strainScore:strainScore,breaksToday:breaksToday,streak:streak};
+})();
+</script>
+</body>
+</html>
