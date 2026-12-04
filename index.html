@@ -229,3 +229,48 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px
       <h1>Your eyes work all day.<br>Give them twenty seconds.</h1>
       <p class="sub">A 20-20-20 break timer, a two-minute strain check, a quick vision self-check and a daily eye-care list — everything screen-tired eyes need, in one place, on your device.</p>
       <div class="stats">
+
+        <span class="pill"><b id="statBreaks">0</b>&nbsp;breaks today</span>
+        <span class="pill"><b id="statStreak">0</b>&nbsp;day streak</span>
+        <span class="pill">Today&rsquo;s strain: <b id="statStrain">not checked yet</b></span>
+        <span class="pill">Eye test due: <b>every 1&ndash;2 years</b></span>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="timer-wrap" id="timer">
+      <article class="card timer-card">
+        <p class="eyebrow">The 20-20-20 timer</p>
+        <div class="timer-ring">
+          <svg width="230" height="230" viewBox="0 0 230 230"><circle cx="115" cy="115" r="102" fill="none" stroke="#eee0c8" stroke-width="12"/><circle id="timerArc" cx="115" cy="115" r="102" fill="none" stroke="#b4762a" stroke-width="12" stroke-linecap="round" stroke-dasharray="640.9" stroke-dashoffset="0"/></svg>
+          <div class="mid">
+            <span class="t" id="timerTime">20:00</span>
+            <span class="ph" id="timerPhase">Focus time</span>
+            <span class="eye"><svg width="40" height="26" viewBox="0 0 120 76" fill="none" aria-hidden="true"><path d="M6 38C20 14 38 6 60 6s40 8 54 32c-14 24-32 32-54 32S20 62 6 38Z" stroke="#b4762a" stroke-width="7" fill="none"/><circle cx="60" cy="38" r="15" fill="#b4762a"/><circle cx="60" cy="38" r="6" fill="#fffdf7"/></svg></span>
+          </div>
+        </div>
+        <p class="timer-sub" id="timerSub">Work for 20 minutes. When the ring ends, look at something about 6 metres away for 20 seconds. That is the whole trick.</p>
+        <div class="timer-btns">
+          <button class="btn" id="timerStart" type="button">Start 20 minutes</button>
+          <button class="btn ghost" id="timerReset" type="button">Reset</button>
+        </div>
+        <div class="timer-meta">
+          <span class="pill"><span class="dot"></span><span id="metaBreaks">0 breaks today</span></span>
+          <span class="pill"><span id="metaStreak">0-day streak</span></span>
+        </div>
+      </article>
+      <article class="card how-card">
+        <p class="eyebrow">Why this works</p>
+        <h3>Three numbers, one habit.</h3>
+        <p class="helper">Staring at a screen locks your focusing muscle at one distance and halves how often you blink. The 20-20-20 rule breaks both patterns — it is the standard advice eye doctors give for screen strain.</p>
+        <div class="how-steps">
+          <div class="step"><span class="n">20</span><div><b>Minutes of screen time</b><p>Work normally. The timer counts down; you do not have to watch it.</p></div></div>
+          <div class="step"><span class="n">20</span><div><b>Seconds looking away</b><p>Look at something about 20 feet (6 metres) away — out a window, down the corridor. Let the focusing muscle relax.</p></div></div>
+          <div class="step"><span class="n">20</span><div><b>Feet away — about 6 metres</b><p>Distance is the point. Looking at your phone does not count; your eyes need far away.</p></div></div>
+        </div>
+        <p class="helper" style="margin-top:14px">On screens we blink about 5&ndash;7 times a minute instead of the usual 15&ndash;20 — that is why eyes feel dry by evening. Each break, blink slowly ten times on purpose.</p>
+      </article>
+    </div>
+
+    <section id="check">
