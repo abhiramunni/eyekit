@@ -274,3 +274,48 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px
     </div>
 
     <section id="check">
+
+      <div class="sec-head"><div><p class="eyebrow">Two minutes, honest answers</p><h2>How are your eyes right now?</h2><p>Five symptoms, four levels each. No account, no diagnosis — just a plain-words read on how strained your eyes feel today, saved to your diary if you want.</p></div></div>
+      <div class="symp-grid">
+        <article class="card pad" id="sympCard"></article>
+        <article class="card verdict">
+          <p class="eyebrow">Your strain score</p>
+          <div class="score" id="strainScore">– / 15</div>
+          <div class="band" id="strainBand">Answer the five questions</div>
+          <div class="bar"><i id="strainBar" style="width:0%"></i></div>
+          <div class="bar-lbl"><span>0 &middot; feeling fine</span><span>15 &middot; get checked soon</span></div>
+          <p id="strainAdvice">Tap an answer for each symptom — None, Mild, Moderate or Strong — and the score works itself out.</p>
+          <div style="margin-top:16px"><button class="btn" id="saveStrain" type="button" disabled>Save today&rsquo;s score to diary</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="sec-head"><div><p class="eyebrow">A quick self-check — not a medical test</p><h2>Can you still read the small lines?</h2><p>Hold your phone at arm&rsquo;s length, in good light, with your usual glasses on if you wear them. Tap the smallest line you can read comfortably — not by squinting.</p></div></div>
+      <div class="vision">
+        <article class="card pad" id="visionCard"></article>
+        <article class="card vband">
+          <p class="eyebrow">Your near-vision read</p>
+          <div class="big" id="visionBand">Tap a line to get your read</div>
+          <p id="visionAdvice">The lines get smaller as you go down. Reading small print on a phone is only a hint about how your near vision feels today.</p>
+          <p class="helper" style="margin-top:12px">A phone screen is <b>not</b> an eye test. If reading has got harder lately, or anything about your vision changed suddenly, book a proper eye test — they take about 20 minutes and cost little.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="today">
+      <div class="sec-head"><div><p class="eyebrow">Today&rsquo;s eye care</p><h2>Eight small things, one calmer evening.</h2><p>Tick them off as you go. The ring fills as the day&rsquo;s care gets done — and the 20-20-20 timer ticks the first one off for you.</p></div></div>
+      <div class="split3">
+        <div>
+          <div class="card ring-wrap">
+            <div class="ring">
+              <svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#eee0c8" stroke-width="9"/><circle id="todayRing" cx="42" cy="42" r="36" fill="none" stroke="#b4762a" stroke-width="9" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg>
+              <span class="val" id="todayPct">0%</span>
+            </div>
+            <div><b style="font-size:1.05rem" id="todayLabel">0 of 8 done today</b><p class="helper" id="todayMsg">Start with a 20-20-20 break — it is the one that matters most.</p></div>
+          </div>
+          <article class="card pad"><ul class="check-list" id="todayList"></ul></article>
+        </div>
+        <article class="card pad">
+          <p class="eyebrow">Your week, at a glance</p>
+          <h3 style="font-size:1.2rem;margin:4px 0 4px">Strain diary — last 7 days</h3>
