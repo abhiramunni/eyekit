@@ -369,3 +369,52 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px
 
   <footer class="site">
     <div class="wrap">
+
+      <div class="foot-actions">
+        <button class="btn" id="copyBtn" type="button">Copy eye-care summary</button>
+        <button class="btn ghost" id="coachBtn" type="button">Show me around (3 steps)</button>
+        <button class="btn ghost" id="sampleBtn" type="button">Remove sample entries</button>
+        <button class="btn danger" id="eraseBtn" type="button">Erase everything</button>
+      </div>
+      <p class="fine">EyeKit is a single file that lives on your device — nothing you type here leaves it. It is a self-care companion, not a medical device: the strain check and vision lines only hint at how your eyes feel today. Sudden vision changes, eye pain, or redness that lasts more than two days deserve a real eye doctor, soon. Guidance follows the standard 20-20-20 rule and common eye-care advice; checked 4 December 2026.</p>
+    </div>
+  </footer>
+</main>
+
+<div id="coach" role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+  <div class="sheet">
+    <p class="eyebrow" id="coachKicker">Step 1 of 3</p>
+    <h3 id="coachTitle">Start the timer. That is the whole app.</h3>
+    <p id="coachBody">Twenty minutes of work, then twenty seconds looking far away. Press Start and the ring counts down — the break is the part that helps.</p>
+    <div class="steps"><i class="on"></i><i></i><i></i></div>
+    <div class="row"><button class="btn ghost" id="coachSkip" type="button">Skip tour</button><button class="btn" id="coachNext" type="button">Next</button></div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+/* ============ helpers ============ */
+var $=function(id){return document.getElementById(id)};
+var KEY='eyekit-v1';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2600)}
+var raf=typeof requestAnimationFrame==='function'?requestAnimationFrame:function(cb){return setTimeout(cb,16)};
+function todayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtClock(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+/* ============ data ============ */
+var SYMPTOMS=[
+  {n:'Dry or gritty feeling',d:'Like there is sand in your eyes, or they feel parched.'},
+  {n:'Tired or heavy eyes',d:'Eyes feel worn out, hard to keep open by evening.'},
+  {n:'Headache behind the eyes',d:'A dull ache around or behind the eyes after screens.'},
+  {n:'Blurry after screens',d:'Things look soft or out of focus when you look up from the screen.'},
+  {n:'Red or watery eyes',d:'Bloodshot, or watering more than usual.'}
+];
+var LEVELS=['None','Mild','Moderate','Strong'];
+var BANDS=[
+  {max:3,band:'Feeling fine',advice:'Your eyes are coping well today. Keep the 20-20-20 breaks going and they should stay that way.'},
+  {max:7,band:'A bit tired',advice:'Mild strain — the usual screen-day tiredness. Take a real 20-second break every 20 minutes, blink slowly ten times, and step outside for daylight once today.'},
