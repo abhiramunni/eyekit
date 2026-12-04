@@ -418,3 +418,33 @@ var LEVELS=['None','Mild','Moderate','Strong'];
 var BANDS=[
   {max:3,band:'Feeling fine',advice:'Your eyes are coping well today. Keep the 20-20-20 breaks going and they should stay that way.'},
   {max:7,band:'A bit tired',advice:'Mild strain — the usual screen-day tiredness. Take a real 20-second break every 20 minutes, blink slowly ten times, and step outside for daylight once today.'},
+
+  {max:11,band:'Strained — take a real break',advice:'Your eyes are asking for a proper rest. Stop screens for 15\u201330 minutes, look far away, use artificial tears if you have them, and keep brightness matched to the room. If this is most days, book an eye test.'},
+  {max:15,band:'Get checked soon',advice:'This level of strain deserves a professional look. Book an eye test in the next week or two — and today, keep screen sessions short with real breaks. If you also have pain, sudden vision changes or a burst of floaters, see a doctor the same day.'}
+];
+var VISION_LINES=[
+  {px:28,txt:'The sun is warm today',band:'See an optometrist soon',advice:'If even the biggest line is hard to read at arm\u2019s length, your near vision needs a proper check — book an eye test this week.'},
+  {px:22,txt:'The quick brown fox jumps',band:'Below average — book an eye test',advice:'You can read the large lines but the smaller ones blur. That is worth a proper eye test, especially if reading has got harder lately.'},
+  {px:18,txt:'Over the lazy dog at dawn',band:'About average',advice:'Comfortable with medium print at arm\u2019s length. Keep the breaks going and re-check in a few weeks — vision changes slowly, so trends matter.'},
+  {px:14,txt:'Reading small print takes effort',band:'Good near vision',advice:'Small print is comfortable for you. The 20-20-20 habit is what keeps it that way on long screen days.'},
+  {px:11,txt:'Tiny letters test your near vision',band:'Sharp near vision',advice:'You can read the smallest line comfortably. Well done — now protect it with breaks, blinking and a screen at arm\u2019s length.'}
+];
+var TODAY_ITEMS=[
+  {t:'Took a 20-20-20 break',s:'The timer ticks this off for you when a break finishes.'},
+  {t:'Blinked on purpose — 10 slow blinks',s:'Screens cut blinking to a third of normal. Slow blinks re-wet the eye.'},
+  {t:'Looked out a window for 2 minutes',s:'Far away is the point — let the focusing muscle relax.'},
+  {t:'Drank water through the day',s:'Dry eyes get worse when you are dehydrated.'},
+  {t:'Screen brightness matched the room',s:'Not a torch in a dark room, not washed out in sunlight.'},
+  {t:'Cleaned my glasses (or lenses)',s:'Smudges make your eyes work harder for the same screen.'},
+  {t:'Stepped outside for daylight',s:'Even ten minutes of daylight helps — and it is a natural break.'},
+  {t:'Stopped screens 30 min before bed',s:'Dim room, bright screen, tired eyes. Give them a wind-down.'}
+];
+var SETUP_ITEMS=[
+  {t:'Screen at arm\u2019s length',s:'About 50\u201370 cm from your eyes. If you lean in, move the screen, not your head.'},
+  {t:'Top of the screen at eye level',s:'Looking slightly down is easier than looking up all day.'},
+  {t:'Brightness matches the room',s:'Hold a white page next to the screen — they should look about the same brightness.'},
+  {t:'Text big enough to read easily',s:'If you squint or lean, bump the text size up. There is no prize for tiny text.'},
+  {t:'Night mode on after sunset',s:'Warmer light in the evening is kinder — and it helps sleep more than eyes.'},
+  {t:'Glasses clean, prescription current',s:'Smudged lenses and an old prescription both make your eyes work overtime.'}
+];
+var CARE=[
