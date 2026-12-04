@@ -86,3 +86,46 @@ section{padding:44px 0 8px}
 .btn.danger{background:#fdf0ec;color:var(--terra-d);border:1.5px solid #eec9b8}
 .btn:disabled{opacity:.5;cursor:default}
 /* ---------- timer ---------- */
+
+.timer-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-top:-64px;position:relative;z-index:5}
+@media(max-width:820px){.timer-wrap{grid-template-columns:1fr}}
+.timer-card{padding:24px;text-align:center}
+.timer-ring{position:relative;width:230px;height:230px;margin:6px auto 4px}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-ring .mid .t{font-family:Fraunces,Georgia,serif;font-size:3.2rem;font-weight:800;line-height:1}
+.timer-ring .mid .ph{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:6px}
+.timer-ring .mid .eye{margin-top:8px;color:var(--bronze)}
+.timer-sub{color:var(--muted);font-size:.92rem;max-width:340px;margin:0 auto}
+.timer-btns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.timer-meta{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.how-card{padding:24px}
+.how-card h3{font-size:1.3rem;margin:6px 0 10px}
+.how-steps{display:grid;gap:12px;margin-top:14px}
+.how-steps .step{display:flex;gap:12px;align-items:flex-start}
+.how-steps .n{width:34px;height:34px;border-radius:50%;background:var(--paper2);border:1.5px solid var(--bronze);color:var(--bronze-d);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-family:Fraunces,Georgia,serif}
+.how-steps b{display:block}
+.how-steps p{color:var(--ink2);font-size:.92rem}
+/* ---------- symptom check ---------- */
+.symp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.symp-grid{grid-template-columns:1fr}}
+.symp-row{padding:13px 0;border-bottom:1px dashed var(--line)}
+.symp-row:last-child{border-bottom:0}
+.symp-row b{font-size:.98rem;display:block;margin-bottom:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:.85rem;font-weight:600;color:var(--ink2)}
+.seg button.on{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.seg button:hover{border-color:var(--bronze)}
+.verdict{padding:20px;text-align:center}
+.verdict .score{font-family:Fraunces,Georgia,serif;font-size:3rem;font-weight:800;line-height:1}
+.verdict .band{font-size:1.2rem;font-weight:800;margin-top:4px}
+.verdict p{color:var(--ink2);font-size:.94rem;margin-top:8px;max-width:420px;margin-left:auto;margin-right:auto}
+.verdict .bar{height:10px;background:var(--paper2);border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.verdict .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--terra));transition:width .4s ease}
+.verdict .bar-lbl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);font-weight:700}
+/* ---------- vision check ---------- */
+.vision{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+@media(max-width:820px){.vision{grid-template-columns:1fr}}
+.vline{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;cursor:pointer;background:#fff;text-align:center;transition:all .15s}
+.vline:hover{border-color:var(--bronze)}
+.vline.on{border-color:var(--bronze);background:#fdf6e9;box-shadow:var(--shadow)}
