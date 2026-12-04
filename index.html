@@ -591,3 +591,75 @@ function renderVerdict(){
 $('sympCard').addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('[data-symp]'):null;
   if(!b)return;
+
+  state.symp[+b.getAttribute('data-symp')]=+b.getAttribute('data-val');
+  store();renderSymp();
+});
+$('saveStrain').addEventListener('click',function(){
+  if(state.symp.filter(function(v){return v!=null}).length<5)return;
+  var k=todayKey();
+  state.diary=state.diary.filter(function(d){return d.date!==k});
+  state.diary.push({date:k,score:strainScore(),sample:false});
+  store();renderDiary();
+  toast('Today\u2019s score saved to your diary.');
+});
+
+/* ============ vision check ============ */
+function renderVision(){
+  var html='';
+  VISION_LINES.forEach(function(l,i){
+    html+='<div class="vline'+(state.vision===i?' on':'')+'" data-vline="'+i+'" role="button" tabindex="0" aria-pressed="'+(state.vision===i)+'"><small>Line '+(i+1)+' &middot; smallest so far</small><span style="font-size:'+l.px+'px;line-height:1.3">'+esc(l.txt)+'</span></div>';
+  });
+  $('visionCard').innerHTML=html;
+  if(state.vision==null){
+    $('visionBand').textContent='Tap a line to get your read';
+    $('visionAdvice').textContent='The lines get smaller as you go down. Reading small print on a phone is only a hint about how your near vision feels today.';
+  }else{
+    var l=VISION_LINES[state.vision];
+    $('visionBand').textContent=l.band;
+    $('visionAdvice').textContent=l.advice;
+  }
+}
+$('visionCard').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-vline]'):null;
+  if(!b)return;
+  state.vision=+b.getAttribute('data-vline');
+  store();renderVision();
+});
+$('visionCard').addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var b=e.target.closest?e.target.closest('[data-vline]'):null;
+  if(!b)return;
+  e.preventDefault();
+  state.vision=+b.getAttribute('data-vline');
+  store();renderVision();
+});
+
+/* ============ today checklist + diary ============ */
+function renderToday(){
+  var done=state.today.filter(Boolean).length,total=state.today.length;
+  $('todayPct').textContent=Math.round(done/total*100)+'%';
+  $('todayLabel').textContent=done+' of '+total+' done today';
+  $('todayRing').style.strokeDashoffset=String(226.2*(1-done/total));
+  $('todayMsg').textContent=done===0?'Start with a 20-20-20 break — it is the one that matters most.':(done===total?'All eight done. Your eyes had a good day.':'Good progress — the breaks and the daylight are the ones that count most.');
+  var html='';
+  TODAY_ITEMS.forEach(function(it,i){
+    html+='<li data-today="'+i+'" class="'+(state.today[i]?'done':'')+'"><input type="checkbox" '+(state.today[i]?'checked':'')+' aria-label="'+esc(it.t)+'">'+esc(it.t)+'<small>'+esc(it.s)+'</small></span></li>';
+  });
+  $('todayList').innerHTML=html;
+}
+$('todayList').addEventListener('click',function(e){
+  var li=e.target.closest?e.target.closest('[data-today]'):null;
+  if(!li)return;
+  var i=+li.getAttribute('data-today');
+  if(e.target.tagName!=='INPUT'){var cb=li.querySelector('input');cb.checked=!cb.checked}
+  state.today[i]=li.querySelector('input').checked;
+  store();renderToday();
+});
+function renderDiary(){
+  var days=[];
+  for(var n=6;n>=0;n--){var d=new Date();d.setDate(d.getDate()-n);days.push({key:todayKey(d),label:d.toLocaleDateString('en-IN',{weekday:'short'})})}
+  var html='';
+  days.forEach(function(dy){
+    var rec=state.diary.filter(function(r){return r.date===dy.key})[0];
+    var h=rec?Math.max(6,Math.round(rec.score/15*100)):0;
