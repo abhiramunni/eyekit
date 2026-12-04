@@ -464,3 +464,54 @@ var GUIDES=[
 ];
 var ICONS={
   clock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+
+  blink:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  bulb:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>',
+  drop:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7Z"/></svg>',
+  moon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',
+  doc:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  glasses:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M10 15h4M2 15l3-4M22 15l-3-4"/></svg>',
+  contacts:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>',
+  flag:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 21V4m0 1h13l-2.5 4L17.5 13H4.5"/></svg>'
+};
+
+/* ============ state ============ */
+function freshState(){return {
+  v:1,
+  timer:{phase:'idle',remaining:1200,running:false},
+  days:{},
+  symp:[null,null,null,null,null],
+  vision:null,
+  today:[false,false,false,false,false,false,false,false],
+  setup:[false,false,false,false,false,false],
+  diary:[
+    {date:offsetKey(2),score:6,sample:true},
+    {date:offsetKey(1),score:4,sample:true}
+  ],
+  seenIntro:false, seenCoach:false
+}}
+function offsetKey(n){var d=new Date();d.setDate(d.getDate()-n);return todayKey(d)}
+var state=load()||freshState();
+if(!state||state.v!==1)state=freshState();
+if(!state.days)state.days={};
+
+/* ============ timer ============ */
+var FOCUS=1200,BREAK=20,CIRC=640.9;
+var interval=null;
+function breaksToday(){var d=state.days[todayKey()];return d?d.breaks:0}
+function streak(){
+  var s=0,d=new Date();
+  while(true){
+    var k=todayKey(d);
+    if(state.days[k]&&state.days[k].breaks>0){s++;d.setDate(d.getDate()-1)}
+    else break;
+  }
+  return s;
+}
+function renderTimer(){
+  var t=state.timer,total=t.phase==='break'?BREAK:FOCUS;
+  $('timerTime').textContent=fmtClock(t.remaining);
+  $('timerPhase').textContent=t.phase==='break'?'Look away — 20 seconds':(t.phase==='focus'?'Focus time':'Ready when you are');
+  $('timerArc').style.strokeDashoffset=String(CIRC*(1-t.remaining/total));
+  $('timerArc').style.stroke=t.phase==='break'?'#c05b2e':'#b4762a';
+  $('timerStart').textContent=t.running?(t.phase==='break'?'On break\u2026':'Pause'):((t.phase==='focus'&&t.remaining<FOCUS)||t.phase==='break'?'Resume':'Start 20 minutes');
