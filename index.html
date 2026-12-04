@@ -319,3 +319,53 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px
         <article class="card pad">
           <p class="eyebrow">Your week, at a glance</p>
           <h3 style="font-size:1.2rem;margin:4px 0 4px">Strain diary — last 7 days</h3>
+
+          <p class="helper">Each bar is a day&rsquo;s strain score out of 15. Log today&rsquo;s score from the check above and watch the pattern, not the single day.</p>
+          <div class="diary-strip" id="diaryStrip"></div>
+          <p class="helper" id="diaryNote" style="margin-top:8px"></p>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn ghost" id="diaryLog" type="button">Log today&rsquo;s score</button>
+            <button class="btn ghost" id="diaryClear" type="button">Clear sample days</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><div><p class="eyebrow">Your desk, checked once</p><h2>Is your screen set up right?</h2><p>Six checks, most of them free. A bad setup makes every hour harder on your eyes than it needs to be.</p></div></div>
+      <div class="split3">
+        <article class="card pad">
+          <ul class="check-list" id="setupList"></ul>
+          <p class="helper" style="margin-top:12px"><b id="setupScore">0 of 6 checks passed.</b> <span id="setupMsg">Start with distance — an arm&rsquo;s length, about 50&ndash;70 cm.</span></p>
+        </article>
+        <article class="card pad" style="background:linear-gradient(150deg,#3a2410,#6b3d16);color:#f7ead2;border-color:#6b3d16">
+          <p class="eyebrow" style="color:#ffd98a">The numbers, plainly</p>
+          <h3 style="font-size:1.25rem;margin:6px 0 10px">What &ldquo;right&rdquo; looks like</h3>
+          <ul style="padding-left:20px;display:grid;gap:10px;font-size:.95rem;color:#f3e2c2">
+            <li><b>Distance:</b> about an arm&rsquo;s length — 50&ndash;70 cm from your eyes to the screen.</li>
+            <li><b>Height:</b> the top of the screen at, or just below, eye level. Looking slightly down is easier than looking up.</li>
+            <li><b>Brightness:</b> the screen should match the room — not a torch in a dark room, not washed out in sunlight.</li>
+            <li><b>Text size:</b> big enough to read without leaning in. If you lean, the text is too small, not your eyes too weak.</li>
+            <li><b>Glare:</b> no window or bright light behind or in front of the screen. Angle the screen, not your neck.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="care">
+      <div class="sec-head"><div><p class="eyebrow">Glasses, contacts &amp; drops</p><h2>Look after the things that look after your eyes.</h2><p>Small habits, big difference — and the warning signs that mean &ldquo;see a doctor&rdquo;, not &ldquo;wait and see&rdquo;.</p></div></div>
+      <div class="care" id="careGrid"></div>
+      <div class="shelf">
+        <img src="eyekit-flatlay.webp" alt="Eye-care shelf flat-lay: glasses, artificial tears, a warm cloth, notebook and a glass of water" onerror="this.style.display='none'">
+        <div class="cap"><b>The eye-care shelf.</b><br>Glasses, drops, a warm cloth and water — everything within reach, so the good habits are the easy ones.</div>
+      </div>
+    </section>
+
+    <section id="guides">
+      <div class="sec-head"><div><p class="eyebrow">Good to know</p><h2>Six things, in plain words.</h2><p>No jargon — the stuff about screens and eyes that is actually true, including the bits the ads skip.</p></div></div>
+      <div class="guides" id="guidesGrid"></div>
+    </section>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">
